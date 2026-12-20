@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BlogSitesi.Controllers
 {
+	[AllowAnonymous]
 	public class RegisterController : Controller
 	{
 		

@@ -18,13 +18,16 @@ namespace BlogSitesi.Controllers
         CategoryManager cm = new CategoryManager(new EfCategoryRepository());
         BlogManager bm = new BlogManager(new EfBlogRepository());
         Context c = new Context();
-      
+        
+        
+        //[AllowAnonymous]
         public IActionResult Index()
         {
             var values = bm.GetBlogListWithCategory();
             return View(values);
         }
 
+        //[AllowAnonymous]
         public IActionResult BlogReadAll(int id)
         {
             ViewBag.i = id;
@@ -36,8 +39,11 @@ namespace BlogSitesi.Controllers
         public IActionResult BlogListByWriter()
         {
           
-            var usermail = User.Identity.Name;
-            var writerID = c.Writers.Where(x => x.WriterMail == usermail).Select(x => x.WriterID).FirstOrDefault();
+            var username = User.Identity.Name;
+            var usermail = c.Users.Where(x => x.UserName == username).Select(y => y.Email).FirstOrDefault();
+            var writerID = c.Writers.Where(x => x.WriterMail == usermail).Select(y => y.WriterID).FirstOrDefault();
+            ViewBag.v=writerID;
+          
            
             var values=bm.GetListWithCategoryByWriterBm(writerID);
             return View(values);
@@ -45,6 +51,7 @@ namespace BlogSitesi.Controllers
         [HttpGet] 
         public IActionResult BlogAdd()
         {
+
          
             List<SelectListItem> categoryvalues = (from x in cm.GetList()
                                                    select new SelectListItem
@@ -60,9 +67,10 @@ namespace BlogSitesi.Controllers
         [HttpPost]
         public IActionResult BlogAdd(Blog p)
         {
-          
-            var usermail = User.Identity.Name;
-            var writerID = c.Writers.Where(x => x.WriterMail == usermail).Select(x => x.WriterID).FirstOrDefault();
+            var username = User.Identity.Name;
+            var usermail = c.Users.Where(x => x.UserName == username).Select(y => y.Email).FirstOrDefault();
+            var writerID = c.Writers.Where(x => x.WriterMail == usermail).Select(y => y.WriterID).FirstOrDefault();
+            ViewBag.v = writerID;
             BlogValidator  bv = new BlogValidator();
             ValidationResult results = bv.Validate(p);
            
@@ -118,8 +126,9 @@ namespace BlogSitesi.Controllers
 
         public IActionResult EditBlog(Blog p)
         {
-            var usermail = User.Identity.Name;
-            var writerID = c.Writers.Where(x => x.WriterMail == usermail).Select(x => x.WriterID).FirstOrDefault();
+            var username = User.Identity.Name;
+            var usermail = c.Users.Where(x => x.UserName == username).Select(y => y.Email).FirstOrDefault();
+            var writerID = c.Writers.Where(x => x.WriterMail == usermail).Select(y => y.WriterID).FirstOrDefault();
             p.WriterID = writerID;
             p.BlogStatus=true;
             p.CreateDate = DateTime.Parse(DateTime.Now.ToShortDateString());    

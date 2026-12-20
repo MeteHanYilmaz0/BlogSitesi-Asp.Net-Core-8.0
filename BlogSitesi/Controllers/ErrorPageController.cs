@@ -1,12 +1,14 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace BlogSitesi.Controllers
 {
-	public class ErrorPageController : Controller
-	{
-		public IActionResult Error1(int code)
-		{
-			return View();
-		}
-	}
+    [AllowAnonymous]
+    public class ErrorPageController : Controller
+    {
+        public IActionResult Error1(int code)
+        {
+            return View();
+        }
+    }
 }

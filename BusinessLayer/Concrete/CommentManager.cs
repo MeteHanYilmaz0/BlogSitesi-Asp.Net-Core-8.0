@@ -23,7 +23,12 @@ namespace BusinessLayer.Concrete
 			
 		}
 
-		public List<Comment> GetList(int id)
+        public List<Comment> GetCommentWithBlog()
+        {
+           return _commentDal.GetListWithBlog();
+        }
+
+        public List<Comment> GetList(int id)
 		{
 			return _commentDal.GetListAll(x=>x.BlogID==id);
 		}

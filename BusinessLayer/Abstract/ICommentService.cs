@@ -17,6 +17,10 @@ namespace BusinessLayer.Abstract
 
 		List<Comment> GetList(int id);
 
-	//	Comment GetById(int id);
-	}
+
+
+        List<Comment> GetCommentWithBlog();
+
+        //	Comment GetById(int id);
+    }
 }

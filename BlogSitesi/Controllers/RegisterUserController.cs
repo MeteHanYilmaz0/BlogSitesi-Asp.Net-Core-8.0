@@ -46,6 +46,7 @@ namespace BlogSitesi.Controllers
                     foreach(var item in result.Errors)
                     {
                         ModelState.AddModelError("",item.Description);
+
                     }
                 }
 
